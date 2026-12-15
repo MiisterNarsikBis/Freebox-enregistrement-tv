@@ -1,15 +1,21 @@
-# Construit des applications à double-clic quand on publie un tag "v*".
+# Construit des applications à double-clic quand on publie un tag "v*",
+# puis les joint à une Release GitHub.
 name: release
 on:
   push:
     tags: ["v*"]
+
+permissions:
+  contents: read
+
 jobs:
   build:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { os: windows-latest, name: freebox-enregistrement-tv-windows, sep: ";" }
-          - { os: macos-latest,   name: freebox-enregistrement-tv-mac, sep: ":" }
+          - { os: macos-latest,   name: freebox-enregistrement-tv-mac,     sep: ":" }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -20,5 +26,24 @@ jobs:
           pyinstaller --onefile --name ${{ matrix.name }}
           --add-data "rec_recurrent/web${{ matrix.sep }}rec_recurrent/web"
           --collect-data tzdata run.py
+      - name: Zipper l'application Mac (garde le droit d'exécution)
+        if: runner.os == 'macOS'
+        run: cd dist && zip ${{ matrix.name }}.zip ${{ matrix.name }} && rm ${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: dist/*
+
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
       - uses: softprops/action-gh-release@v2
-        with: { files: "dist/*" }
+        with:
+          files: dist/*

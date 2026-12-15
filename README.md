@@ -37,7 +37,11 @@ Quand le guide ne couvre pas encore une date, la règle enregistre la chaîne à
 Il faut **être connecté au réseau de ta Freebox** : Free te reconnaît à ton adresse IP, il n'y a aucun mot de passe à saisir.
 
 ### Sans rien installer
-Télécharge l'application pour ton système dans les [Releases](../../releases) (Windows ou Mac), puis double-clique dessus. Ton navigateur s'ouvre sur l'interface.
+Télécharge l'application pour ton système dans les [Releases](../../releases), puis double-clique dessus. Ton navigateur s'ouvre sur l'interface.
+
+Les applications ne sont pas signées, donc ton système affiche un avertissement la première fois :
+- **Windows** : « Windows a protégé votre ordinateur » → *Informations complémentaires* → *Exécuter quand même*.
+- **Mac** (processeur Apple Silicon M1 ou plus récent) : dézippe, puis clic droit sur l'application → *Ouvrir* → *Ouvrir*. Sur un Mac Intel, utilise la version Python ci-dessous.
 
 ### Avec Python (3.9 ou plus)
 ```
