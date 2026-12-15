@@ -1,4 +1,4 @@
-"""Mode démo : fausses chaînes et faux programmes, sans connexion à Free.
+"""Mode démo : données fictives (noms de chaînes réels, programmes inventés), sans connexion à Free.
 
 Sert aux captures d'écran et à essayer l'interface sans toucher à un vrai compte.
 Lancement : python -m rec_recurrent serve --demo
@@ -11,7 +11,7 @@ from datetime import datetime, time as dtime, timedelta
 
 from .api import MAX_RECORD_S, TZ, Program, norm
 
-CHANNELS = {101: "Chaîne Un", 102: "Chaîne Deux", 103: "Cinéma Plus", 104: "Chaîne Un 4K"}
+CHANNELS = {101: "M6", 102: "TF1", 103: "France 2", 104: "M6 4K"}
 NO_GUIDE = {104}  # comme certaines chaînes réelles : pas de guide, enregistrement à l'heure
 EPISODES = ["La mousse", "Gâteau de voyage", "La Belgique", "Les fruits rouges", "Le chocolat", "La finale"]
 FILMS = ["Le grand voyage", "Nuit blanche", "La dernière course", "Rendez-vous à Lisbonne", "Les héritiers"]

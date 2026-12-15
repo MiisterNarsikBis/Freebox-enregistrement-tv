@@ -6,7 +6,7 @@ Programmer des **enregistrements récurrents** sur Free TV (OQEE) : « tous les 
 
 ## Aperçu
 
-*Captures réalisées en mode démo, avec des chaînes et des programmes fictifs.*
+*Captures réalisées en mode démo : les programmes sont inventés, rien ne vient d'un vrai compte.*
 
 ![Recherche d'un programme, avec la sélection et la simulation du quota](docs/recherche.jpg)
 
@@ -55,7 +55,7 @@ ou double-clic sur `Lancer.command` (Mac) / `Lancer.bat` (Windows). Aucune dépe
 ```
 python -m rec_recurrent serve --demo
 ```
-Le mode démo utilise des chaînes et des programmes fictifs, sans connexion à Free, et n'écrit rien chez toi.
+Le mode démo utilise des programmes inventés, sans connexion à Free, et n'écrit rien chez toi.
 
 ### Synchroniser automatiquement
 ```
@@ -96,7 +96,7 @@ Les retours sont bienvenus : chaînes sans guide, changements d'API, traductions
 
 ## Avertissement
 
-- **Aucune affiliation.** Ce projet est indépendant. Il n'est ni affilié à Free, à Iliad, à Freebox ou à OQEE, ni approuvé ou sponsorisé par eux. Ces noms et les marques associées appartiennent à leurs propriétaires et ne sont cités ici que pour indiquer à quel service l'outil se connecte.
+- **Aucune affiliation.** Ce projet est indépendant. Il n'est ni affilié à Free, à Iliad, à Freebox ou à OQEE, ni approuvé ou sponsorisé par eux. Ces noms, ainsi que les noms de chaînes affichés dans les captures (TF1, M6, France 2…), appartiennent à leurs propriétaires et ne sont cités que pour indiquer à quel service l'outil se connecte et pour illustrer son usage.
 - **API non officielle.** L'outil appelle la même API que l'appli web Free TV utilise elle-même. Elle n'est ni documentée ni garantie par Free, qui peut la modifier ou la bloquer à tout moment, sans préavis.
 - **Aucun contenu de Free.** Le dépôt ne contient ni code, ni logo, ni image de Free : seulement des appels HTTP écrits pour ce projet.
 - **Ton compte, tes responsabilités.** L'outil agit sur ton propre abonnement. Vérifie les conditions d'utilisation de ton offre et contrôle tes enregistrements dans l'appli Free TV. Les auteurs ne sont pas responsables d'un enregistrement manqué, d'un quota consommé ou d'un éventuel surcoût.
