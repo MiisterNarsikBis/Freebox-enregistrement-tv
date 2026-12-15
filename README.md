@@ -1,8 +1,28 @@
-# rec-recurrent
+# Freebox enregistrement TV
 
 Programmer des **enregistrements récurrents** sur Free TV (OQEE) : « tous les mardis soir, *Le meilleur pâtissier*, jusqu'au 3 février », avec le calcul du quota d'heures. Tout se passe dans une page web **locale**, sur ton ordinateur.
 
 > ⚠️ **Projet communautaire indépendant, non officiel.** Il n'est **ni affilié, ni approuvé, ni sponsorisé par Free, Iliad, Freebox ou OQEE**. Voir [Avertissement](#avertissement).
+
+## Aperçu
+
+*Captures réalisées en mode démo, avec des chaînes et des programmes fictifs.*
+
+![Recherche d'un programme, avec la sélection et la simulation du quota](docs/recherche.jpg)
+
+Tu cherches un programme, tu coches les diffusions voulues, et la barre du bas t'indique ce que ça consomme avant d'enregistrer. La petite frise de chaque ligne montre où le programme tombe dans la journée.
+
+![Aperçu d'une règle récurrente](docs/apercu-regle.jpg)
+
+Une règle (ici : tous les mardis soir) liste chaque date avec son état : à programmer, déjà programmé… Les marges apparaissent en plus clair sur la frise.
+
+![Dates hors guide, enregistrées à l'heure](docs/repli-a-l-heure.jpg)
+
+Quand le guide ne couvre pas encore une date, la règle enregistre la chaîne à l'heure, et le résumé confirme que ça rentre dans le quota.
+
+![Liste des règles et formulaire](docs/regles.jpg)
+
+![Liste des enregistrements, par jour](docs/enregistrements.jpg)
 
 ## Ce que ça fait
 
@@ -30,6 +50,12 @@ ou double-clic sur `Lancer.command` (Mac) / `Lancer.bat` (Windows). Aucune dépe
 1. **Chercher un programme**, saisis un titre, coche les diffusions voulues et clique *Enregistrer la sélection*. Le bouton *Rendre récurrent…* préremplit une règle.
 2. **Règles récurrentes**, vérifie l'aperçu (chaque date, avec son état), puis *Créer la règle et programmer*.
 3. Relance **Synchroniser** de temps en temps : le guide avance chaque jour, et les dates qui étaient « à l'heure » peuvent passer en programme réel.
+
+### Essayer sans compte
+```
+python -m rec_recurrent serve --demo
+```
+Le mode démo utilise des chaînes et des programmes fictifs, sans connexion à Free, et n'écrit rien chez toi.
 
 ### Synchroniser automatiquement
 ```

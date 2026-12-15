@@ -96,5 +96,21 @@ class ValidationTests(unittest.TestCase):
                 rule(**kw).validate()
 
 
+class DemoTests(unittest.TestCase):
+    def test_demo_api_supports_planning_and_recording(self):
+        from rec_recurrent.demo import DemoApi
+        from rec_recurrent.rules import apply_actions, load_guide
+        api = DemoApi()
+        import time
+        r = rule(channel_id=101, title="concours", weekdays=[1, 3], from_time="21:00", to_time="23:00",
+                 until=datetime.fromtimestamp(time.time() + 20 * 86400, TZ).date().isoformat())
+        actions = plan_rule(r, load_guide(api, r), api.records())
+        self.assertTrue(any(a["status"] == "new" for a in actions))
+        before = len(api.records())
+        apply_actions(api, r, actions)
+        self.assertGreater(len(api.records()), before)
+        self.assertEqual({a["status"] for a in plan_rule(r, load_guide(api, r), api.records())} - {"exists", "past", "none"}, set())
+
+
 if __name__ == "__main__":
     unittest.main()

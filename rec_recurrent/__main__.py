@@ -16,6 +16,7 @@ def main() -> int:
     s = sub.add_parser("serve", help="ouvre l'interface (par défaut)")
     s.add_argument("--port", type=int, default=8765)
     s.add_argument("--no-open", action="store_true")
+    s.add_argument("--demo", action="store_true", help="données fictives, sans connexion à Free")
     y = sub.add_parser("sync", help="synchronise les règles (utilisable dans une tâche planifiée)")
     y.add_argument("--dry-run", action="store_true", help="n'enregistre rien, affiche seulement")
     args = p.parse_args()
@@ -29,7 +30,14 @@ def main() -> int:
                       f"{r['planned']} à programmer, {ok} réussi(s)"
                       + ("" if r["fits"] else " — quota insuffisant, rien fait"))
             return 0
-        serve(getattr(args, "port", 8765), not getattr(args, "no_open", False))
+        app = None
+        if getattr(args, "demo", False):  # règles dans un dossier temporaire : rien n'est écrit chez toi
+            import tempfile
+            from pathlib import Path
+            from .demo import DemoApi
+            from .server import App
+            app = App(R.RuleStore(Path(tempfile.mkdtemp()) / "rules.json"), DemoApi)
+        serve(getattr(args, "port", 8765), not getattr(args, "no_open", False), app)
         return 0
     except ApiError as e:
         print(e, file=sys.stderr)

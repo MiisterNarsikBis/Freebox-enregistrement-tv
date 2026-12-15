@@ -8,8 +8,8 @@ jobs:
     strategy:
       matrix:
         include:
-          - { os: windows-latest, name: rec-recurrent-windows, sep: ";" }
-          - { os: macos-latest,   name: rec-recurrent-mac,     sep: ":" }
+          - { os: windows-latest, name: freebox-enregistrement-tv-windows, sep: ";" }
+          - { os: macos-latest,   name: freebox-enregistrement-tv-mac, sep: ":" }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4

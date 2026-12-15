@@ -18,16 +18,17 @@ WEB = Path(__file__).parent / "web"
 class App:
     """État partagé : connexion à Free (paresseuse) et règles."""
 
-    def __init__(self, store: R.RuleStore | None = None) -> None:
+    def __init__(self, store: R.RuleStore | None = None, api_factory=Api) -> None:
         self.store = store or R.RuleStore()
-        self._api: Api | None = None
+        self._factory = api_factory
+        self._api = None
         self._lock = threading.Lock()
 
     @property
     def api(self) -> Api:
         with self._lock:
             if self._api is None:
-                self._api = Api()
+                self._api = self._factory()
             return self._api
 
     # -- lectures --------------------------------------------------------------

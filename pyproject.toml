@@ -3,7 +3,7 @@ requires = ["setuptools>=61"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "rec-recurrent"
+name = "freebox-enregistrement-tv"
 version = "0.1.0"
 description = "Enregistrements récurrents pour Free TV / OQEE (projet non officiel)"
 readme = "README.md"
@@ -13,7 +13,7 @@ requires-python = ">=3.9"
 dependencies = ["tzdata; sys_platform == 'win32'"]
 
 [project.scripts]
-rec-recurrent = "rec_recurrent.__main__:main"
+freebox-enregistrement-tv = "rec_recurrent.__main__:main"
 
 [tool.setuptools]
 packages = ["rec_recurrent"]
