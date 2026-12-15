@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+*.spec
+*.egg-info/
+.DS_Store
+# données locales : jamais dans le dépôt
+rules.json
+.rec-recurrent/

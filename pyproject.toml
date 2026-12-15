@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rec-recurrent"
+version = "0.1.0"
+description = "Enregistrements récurrents pour Free TV / OQEE (projet non officiel)"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+# Windows n'a pas de base de fuseaux horaires : le paquet tzdata la fournit.
+dependencies = ["tzdata; sys_platform == 'win32'"]
+
+[project.scripts]
+rec-recurrent = "rec_recurrent.__main__:main"
+
+[tool.setuptools]
+packages = ["rec_recurrent"]
+
+[tool.setuptools.package-data]
+rec_recurrent = ["web/*.html"]
